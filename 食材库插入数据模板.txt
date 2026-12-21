@@ -1,0 +1,39 @@
+## 主表：
+INSERT INTO `food`
+(`name`,`category`,`calories`,`benefits`,`tcm_nature`,`tcm_flavor`,`tcm_effect`,`tcm_suitable`,`tcm_avoid`,`wuxing`,`image`)
+VALUES
+('南瓜','蔬菜','26千卡/100g','养胃护胃，补中益气','温','甘','补中益气，温养脾胃','脾胃虚寒、气虚体质','', '土','src/public/南瓜.jpg'),
+('梨','水果','44千卡/100g','润肺止咳，滋阴清热','凉','甘、微酸','润肺清燥，化痰止咳','阴虚体质、秋燥','脾胃虚寒慎食','金','src/public/梨.jpg'),
+('白萝卜','蔬菜','16千卡/100g','清热生津，健脾消食','凉','辛、甘','清热生津，化痰止咳，下气消食','燥热体质','脾胃虚寒慎食','金','src/public/白萝卜.jpg');
+
+##关联季节
+INSERT INTO food_season (food_id, season)
+SELECT f.id, s.season FROM
+  (SELECT '南瓜' AS name, '秋' AS season UNION ALL
+   SELECT '南瓜','冬' UNION ALL
+   SELECT '梨','秋'  UNION ALL
+   SELECT '梨','冬'  UNION ALL
+   SELECT '白萝卜','秋' UNION ALL
+   SELECT '白萝卜','冬') s
+JOIN food f ON f.name = s.name;
+
+##关联归经
+INSERT INTO food_meridian (food_id, meridian)
+SELECT f.id, m.meridian FROM
+  (SELECT '南瓜' AS name, '脾' AS meridian UNION ALL
+   SELECT '南瓜','胃' UNION ALL
+   SELECT '梨','肺'  UNION ALL
+   SELECT '梨','胃'  UNION ALL
+   SELECT '白萝卜','肺' UNION ALL
+   SELECT '白萝卜','脾' UNION ALL
+   SELECT '白萝卜','胃') m
+JOIN food f ON f.name = m.name;
+
+##关联营养标签
+INSERT INTO food_nutrition (food_id, label)
+SELECT f.id, n.label FROM
+  (SELECT '南瓜' AS name, '维生素A' AS label UNION ALL
+   SELECT '南瓜','β-胡萝卜素' UNION ALL
+   SELECT '梨','维生素C' UNION ALL
+   SELECT '白萝卜','维生素C') n
+JOIN food f ON f.name = n.name;

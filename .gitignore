@@ -1,0 +1,31 @@
+# ===== Java / Maven =====
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# ===== Node / 前端 =====
+node_modules/
+dist/
+npm-debug.log*
+yarn-error.log*
+
+# ===== 敏感配置（密钥不入库） =====
+.env
+.env.local
+.env.*.local
+application-local.yaml
+application-prod.yaml
+
+# ===== 数据库 dump（体积大且可能含数据，按需决定） =====
+*.sql
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
