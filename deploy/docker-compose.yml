@@ -1,0 +1,87 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: nutritionx-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: nutritionx
+      TZ: Asia/Shanghai
+    # 2核2G 内存受限：调小 InnoDB 缓冲池、关闭 performance_schema 以省内存
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --innodb_buffer_pool_size=128M
+      - --max_connections=50
+      - --performance_schema=OFF
+      - --tmp_table_size=16M
+      - --max_heap_table_size=16M
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次启动自动执行该目录下的 .sql（dump 自带 CREATE DATABASE / USE）
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks:
+      - nutritionx-net
+
+  redis:
+    # 必须带 RediSearch 模块（启动时会把食材库 PDF 向量化写入 Redis）
+    image: redis/redis-stack-server:latest
+    container_name: nutritionx-redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    networks:
+      - nutritionx-net
+
+  backend:
+    build: ./backend
+    container_name: nutritionx-backend
+    restart: unless-stopped
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/nutritionx?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull"
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY}
+      ALIYUN_OSS_ACCESS_KEY_ID: ${ALIYUN_OSS_ACCESS_KEY_ID:-}
+      ALIYUN_OSS_ACCESS_KEY_SECRET: ${ALIYUN_OSS_ACCESS_KEY_SECRET:-}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - nutritionx-net
+
+  frontend:
+    build: ./frontend
+    container_name: nutritionx-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "8080:80"   # 备用端口：80 被云厂商拦截时用 8080 访问
+    depends_on:
+      - backend
+    networks:
+      - nutritionx-net
+
+volumes:
+  mysql-data:
+  redis-data:
+
+networks:
+  nutritionx-net:
+    driver: bridge
