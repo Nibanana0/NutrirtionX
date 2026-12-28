@@ -7,7 +7,7 @@
       @logout="handleLogout"
     />
     
-    <div class="container mx-auto px-6 py-8">
+    <div class="container mx-auto px-4 md:px-6 py-6 md:py-8">
       <div v-if="loading" class="text-center py-12">
         <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#5a9367]"></div>
         <p class="mt-4 text-[#6b8e6f]">正在加载分享内容...</p>

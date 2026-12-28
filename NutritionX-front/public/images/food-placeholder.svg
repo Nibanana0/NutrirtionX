@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" fill="#f2f5f1"/>
+  <circle cx="300" cy="168" r="88" fill="#e7ede4"/>
+  <g fill="none" stroke="#9fb098" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 168h120a60 60 0 0 1-120 0z" fill="#fbfcfa"/>
+    <path d="M222 168h156"/>
+    <path d="M282 132c-9-11 9-19 0-32"/>
+    <path d="M318 132c-9-11 9-19 0-32"/>
+  </g>
+  <text x="300" y="306" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" letter-spacing="2" fill="#94a38d">暂无图片</text>
+</svg>

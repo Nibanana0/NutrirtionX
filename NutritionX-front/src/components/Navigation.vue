@@ -1,51 +1,51 @@
 <template>
   <header class="bg-[#5a9367] text-[#f5f3ed] shadow-lg sticky top-0 z-50">
-    <div class="container max-w-screen-xl mx-auto px-5 md:px-8 py-4">
-      <div class="flex items-center justify-between">
+    <div class="container max-w-screen-xl mx-auto px-4 sm:px-5 md:px-8 py-3 xl:py-4">
+      <div class="flex items-center justify-between gap-3">
         <!-- Logo和品牌 -->
-        <div class="flex items-center gap-8">
-          <div class="flex items-center gap-3 flex-nowrap">
-            <img src="/src/public/logo.png" alt="NututionX Logo" class="w-12 h-12 rounded-full shadow-sm" />
-            <h1 class="text-2xl font-bold whitespace-nowrap">NutritionX-智能药食推荐与问答系统</h1>
+        <div class="flex items-center gap-3 xl:gap-4 min-w-0">
+          <div class="flex items-center gap-2 xl:gap-3 flex-nowrap shrink-0">
+            <img src="/logo.png" alt="NututionX Logo" class="w-10 h-10 xl:w-12 xl:h-12 rounded-full shadow-sm shrink-0" />
+            <h1 class="text-lg sm:text-xl xl:text-2xl font-bold whitespace-nowrap">NutritionX<span class="hidden xl:inline">-智能药食推荐与问答系统</span></h1>
           </div>
           
           <!-- 桌面导航 -->
-          <nav class="hidden lg:flex items-center gap-2 ml-8">
+          <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5 ml-1 xl:ml-2 shrink-0">
             <button
               v-for="item in navItems"
               :key="item.id"
               @click="navigateTo(item.id)"
               :class="[
-                'text-[#f5f3ed] hover:bg-[#6ba87f] px-4 py-2 font-medium flex items-center justify-center rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105',
+                'whitespace-nowrap text-sm xl:text-[15px] text-[#f5f3ed] hover:bg-[#6ba87f] px-2.5 xl:px-3 py-2 font-medium flex items-center justify-center rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105',
                 currentPage === item.id ? 'bg-[#6ba87f] shadow-lg scale-105' : 'hover:shadow-md'
               ]"
             >
-              <component :is="item.icon" class="w-5 h-5 mr-2" />
+              <component :is="item.icon" class="w-4 h-4 xl:w-[18px] xl:h-[18px] mr-1.5 shrink-0" />
               {{ item.label }}
             </button>
           </nav>
         </div>
 
         <!-- 用户信息和操作 -->
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 xl:gap-3 shrink-0">
           <!-- 桌面端用户菜单 -->
-          <div class="hidden md:flex items-center gap-4">
+          <div class="hidden md:flex items-center gap-2 xl:gap-3">
             <el-dropdown 
               trigger="click" 
               placement="bottom-end"
               @command="handleCommand"
               popper-class="user-menu-popper"
             >
-              <span class="el-dropdown-link flex items-center gap-3 cursor-pointer">
+              <span class="el-dropdown-link flex items-center gap-2 xl:gap-3 cursor-pointer">
                 <!-- 头像 -->
                 <el-avatar 
-                  :size="48"
+                  :size="40"
                   :src="avatarUrl"
-                  class="border-2 border-white/30 shadow-sm"
+                  class="border-2 border-white/30 shadow-sm shrink-0"
                 />
                 <!-- 用户名 -->
                 <div class="flex flex-col items-start">
-                  <span class="text-white font-medium text-lg">{{ username }}</span>
+                  <span class="text-white font-medium text-base xl:text-lg whitespace-nowrap max-w-[96px] truncate">{{ username }}</span>
                 </div>
                 <!-- 下拉图标 -->
                 <el-icon class="text-white"><arrow-down /></el-icon>
@@ -111,6 +111,18 @@
               </template>
             </el-dropdown>
           </div>
+
+          <!-- 移动端菜单按钮：lg（1024px）以下显示 -->
+          <button
+            type="button"
+            class="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-[#6ba87f] transition-colors"
+            :aria-label="isMobileMenuOpen ? '关闭菜单' : '打开菜单'"
+            :aria-expanded="isMobileMenuOpen"
+            @click="isMobileMenuOpen = !isMobileMenuOpen"
+          >
+            <X v-if="isMobileMenuOpen" class="w-6 h-6" />
+            <Menu v-else class="w-6 h-6" />
+          </button>
         </div>
       </div>
 
@@ -122,7 +134,7 @@
             :key="item.id"
             @click="handleMobileNavigate(item.id)"
             :class="[
-              'w-full justify-start text-white hover:bg-[#5a9367] px-3 py-1.5',
+              'w-full flex items-center justify-start text-white hover:bg-[#5a9367] px-3 py-2 rounded-md',
               currentPage === item.id ? 'bg-[#5a9367]' : ''
             ]"
           >
@@ -142,29 +154,29 @@
               </div>
             </div>
             
-            <button class="w-full justify-start text-white hover:bg-[#5a9367] px-3 py-1.5 mt-1">
+            <button @click="handleCommand('uploadAvatar')" class="w-full flex items-center justify-start text-white hover:bg-[#5a9367] px-3 py-2 mt-1 rounded-md">
               <Upload class="w-4 h-4 mr-3" />
               上传头像
             </button>
             
-            <button @click="handleCommand('editNickname')" class="w-full justify-start text-white hover:bg-[#5a9367] px-3 py-1.5 mt-1">
+            <button @click="handleCommand('editNickname')" class="w-full flex items-center justify-start text-white hover:bg-[#5a9367] px-3 py-2 mt-1 rounded-md">
               <Edit class="w-4 h-4 mr-3" />
               修改昵称
             </button>
             
-            <button @click="handleCommand('changePassword')" class="w-full justify-start text-white hover:bg-[#5a9367] px-3 py-1.5 mt-1">
+            <button @click="handleCommand('changePassword')" class="w-full flex items-center justify-start text-white hover:bg-[#5a9367] px-3 py-2 mt-1 rounded-md">
               <Key class="w-4 h-4 mr-3" />
               更改密码
             </button>
             
-            <button @click="handleCommand('myFavorites')" class="w-full justify-start text-white hover:bg-[#5a9367] px-3 py-1.5 mt-1">
+            <button @click="handleCommand('myFavorites')" class="w-full flex items-center justify-start text-white hover:bg-[#5a9367] px-3 py-2 mt-1 rounded-md">
               <Heart class="w-4 h-4 mr-3" />
               我的收藏
             </button>
             
             <button
-              @click="$emit('logout')"
-              class="w-full justify-start text-white hover:bg-[#5a9367] px-3 py-1.5 mt-1"
+              @click="handleCommand('logout')"
+              class="w-full flex items-center justify-start text-white hover:bg-[#5a9367] px-3 py-2 mt-1 rounded-md"
             >
               <LogOut class="w-4 h-4 mr-3" />
               退出登录
@@ -179,7 +191,7 @@
     <el-dialog
       v-model="dialogVisible.uploadAvatar"
       title="上传头像"
-      width="400px"
+      width="min(400px, 92vw)"
       :before-close="handleClose"
     >
       <div class="text-center">
@@ -193,7 +205,7 @@
     <el-dialog
       v-model="dialogVisible.editNickname"
       title="修改昵称"
-      width="400px"
+      width="min(400px, 92vw)"
       :before-close="handleClose"
     >
       <div>
@@ -209,7 +221,7 @@
     <el-dialog
       v-model="dialogVisible.changePassword"
       title="更改密码"
-      width="400px"
+      width="min(400px, 92vw)"
       :before-close="handleClose"
     >
       <div class="space-y-4">
@@ -250,7 +262,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
   Home, Sprout, MessageCircle, Database, Camera, LogOut, 
-  Upload, Edit, Key, Heart, Search
+  Upload, Edit, Key, Heart, Search, Menu, X
 } from 'lucide-vue-next'
 import { 
   ElDropdown, ElDropdownMenu, ElDropdownItem, ElAvatar, 
@@ -261,6 +273,7 @@ import { updateUserNicknameService, updateUserPasswordService, uploadUserAvatarS
 import { listFavoriteService } from '@/api/favorite'
 import { useUserStore } from '@/stores/user'
 import { uploadFileService } from '@/api/common.js'
+import { resolveFoodImage, FOOD_PLACEHOLDER } from '@/utils/image'
 
 
 export default {
@@ -277,6 +290,8 @@ export default {
     Key,
     Heart,
     Search,
+    Menu,
+    X,
     ElDropdown,
     ElDropdownMenu,
     ElDropdownItem,
@@ -334,19 +349,19 @@ export default {
         id: 1,
         name: '枸杞',
         category: '中药材',
-        image: 'https://images.unsplash.com/photo-1573246123716-6b1782bfc499?w=100&h=100&fit=crop'
+        image: FOOD_PLACEHOLDER
       },
       {
         id: 2,
         name: '红枣',
         category: '干果',
-        image: 'https://images.unsplash.com/photo-1573246123716-6b1782bfc499?w=100&h=100&fit=crop'
+        image: FOOD_PLACEHOLDER
       },
       {
         id: 3,
         name: '山药',
         category: '根茎类',
-        image: 'https://images.unsplash.com/photo-1573246123716-6b1782bfc499?w=100&h=100&fit=crop'
+        image: FOOD_PLACEHOLDER
       }
     ])
 
@@ -388,6 +403,8 @@ export default {
     }
 
     const handleCommand = (command) => {
+      // 移动端菜单里点任何一项后收起菜单
+      isMobileMenuOpen.value = false
       // 关闭所有浮窗
       Object.keys(dialogVisible.value).forEach(key => {
         dialogVisible.value[key] = false
@@ -611,7 +628,7 @@ export default {
           id: item.foodId, // 后端返回的是foodId，前端需要id
           name: item.name || '未知食材',
           category: getCategoryFromWuxing(item.wuxing),
-          image: item.image || 'https://images.unsplash.com/photo-1573246123716-6b1782bfc499?w=100&h=100&fit=crop'
+          image: resolveFoodImage(item.image)
         }))
         
         // 更新搜索过滤后的收藏列表

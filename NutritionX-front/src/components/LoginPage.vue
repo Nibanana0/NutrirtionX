@@ -1,8 +1,8 @@
 <template>
-  <div class="login-page h-screen w-screen flex items-center justify-center bg-gray-100">
-    <div class="login-container w-full h-full flex overflow-hidden">
-      <!-- 左侧插画区域 -->
-      <div class="login-illustration w-1/2 illustration-bg flex flex-col justify-center items-center p-16 relative">
+  <div class="login-page min-h-screen w-full flex justify-center bg-gray-100">
+    <div class="login-container w-full min-h-screen flex overflow-hidden">
+      <!-- 左侧插画区域：小屏隐藏，避免两栏各 50% 把表单挤没 -->
+      <div class="login-illustration hidden lg:flex w-1/2 illustration-bg flex-col justify-center items-center p-10 xl:p-16 relative">
         <div class="login-bg-overlay absolute inset-0 opacity-20">
           <img src="https://ai-public.mastergo.com/ai/img_res/2a28dca6bffc1a6439e65bd42d0c2d4d.jpg" alt="药食同源插画" class="w-full h-full object-cover object-center">
         </div>
@@ -10,45 +10,51 @@
         <div class="login-green-mask absolute inset-0"></div>
         
         <!-- 标题区域 -->
-        <div class="login-title-area relative z-10 text-center mb-20" style="max-width: 420px ;">
-          <h1 class="login-main-title text-5xl lg:text-6xl font-['Pacifico'] text-primary mb-6 drop-shadow-sm" style="color: #2d5940;">药食同源</h1>
-          <p class="login-subtitle text-xl lg:text-2xl font-light tracking-wide" style="color: #3d4a42;">Natural Harmony, Healthy Living</p>
+        <div class="login-title-area relative z-10 text-center mb-10 xl:mb-14" style="max-width: 420px ;">
+          <h1 class="login-main-title text-5xl xl:text-6xl font-['Pacifico'] text-primary mb-4 xl:mb-6 drop-shadow-sm" style="color: #2d5940;">药食同源</h1>
+          <p class="login-subtitle text-lg xl:text-2xl font-light tracking-wide" style="color: #3d4a42;">Natural Harmony, Healthy Living</p>
         </div>
         
         <!-- 特性卡片区域 -->
-        <div class="login-features relative z-10 grid grid-cols-2 gap-6 lg:gap-8 mb-20" style="max-width: 420px ;">
-          <div class="login-feature-card bg-white bg-opacity-90 rounded-2xl p-6 lg:p-8 flex flex-col items-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <i class="fas fa-seedling text-4xl lg:text-5xl text-primary mb-4" style="color: #3d6b55;"></i>
-            <h3 class="login-feature-title font-semibold text-base lg:text-lg mb-2" style="color: #2d3748;">天然食材</h3>
-            <p class="login-feature-desc text-sm lg:text-base" style="color: #4a5568;">精选优质原料</p>
+        <div class="login-features relative z-10 grid grid-cols-2 gap-4 xl:gap-6 mb-10 xl:mb-14" style="max-width: 420px ;">
+          <div class="login-feature-card bg-white bg-opacity-90 rounded-2xl p-5 xl:p-7 flex flex-col items-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <Sprout class="w-9 h-9 xl:w-11 xl:h-11 mb-3" style="color: #3d6b55;" />
+            <h3 class="login-feature-title font-semibold text-base xl:text-lg mb-1" style="color: #2d3748;">天然食材</h3>
+            <p class="login-feature-desc text-sm xl:text-base" style="color: #4a5568;">精选优质原料</p>
           </div>
-          <div class="login-feature-card bg-white bg-opacity-90 rounded-2xl p-6 lg:p-8 flex flex-col items-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <i class="fas fa-mortar-pestle text-4xl lg:text-5xl text-primary mb-4" style="color: #3d6b55;"></i>
-            <h3 class="login-feature-title font-semibold text-base lg:text-lg mb-2" style="color: #2d3748;">传统工艺</h3>
-            <p class="login-feature-desc text-sm lg:text-base" style="color: #4a5568;">古法炮制技艺</p>
+          <div class="login-feature-card bg-white bg-opacity-90 rounded-2xl p-5 xl:p-7 flex flex-col items-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <FlaskConical class="w-9 h-9 xl:w-11 xl:h-11 mb-3" style="color: #3d6b55;" />
+            <h3 class="login-feature-title font-semibold text-base xl:text-lg mb-1" style="color: #2d3748;">传统工艺</h3>
+            <p class="login-feature-desc text-sm xl:text-base" style="color: #4a5568;">古法炮制技艺</p>
           </div>
-          <div class="login-feature-card bg-white bg-opacity-90 rounded-2xl p-6 lg:p-8 flex flex-col items-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <i class="fas fa-heart text-4xl lg:text-5xl text-primary mb-4" style="color: #3d6b55;"></i>
-            <h3 class="login-feature-title font-semibold text-base lg:text-lg mb-2" style="color: #2d3748;">养生之道</h3>
-            <p class="login-feature-desc text-sm lg:text-base" style="color: #4a5568;">平衡身心健康</p>
+          <div class="login-feature-card bg-white bg-opacity-90 rounded-2xl p-5 xl:p-7 flex flex-col items-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <Heart class="w-9 h-9 xl:w-11 xl:h-11 mb-3" style="color: #3d6b55;" />
+            <h3 class="login-feature-title font-semibold text-base xl:text-lg mb-1" style="color: #2d3748;">养生之道</h3>
+            <p class="login-feature-desc text-sm xl:text-base" style="color: #4a5568;">平衡身心健康</p>
           </div>
-          <div class="login-feature-card bg-white bg-opacity-90 rounded-2xl p-6 lg:p-8 flex flex-col items-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <i class="fas fa-leaf text-4xl lg:text-5xl text-primary mb-4" style="color: #3d6b55;"></i>
-            <h3 class="login-feature-title font-semibold text-base lg:text-lg mb-2" style="color: #2d3748;">绿色环保</h3>
-            <p class="login-feature-desc text-sm lg:text-base" style="color: #4a5568;">可持续发展理念</p>
+          <div class="login-feature-card bg-white bg-opacity-90 rounded-2xl p-5 xl:p-7 flex flex-col items-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <Leaf class="w-9 h-9 xl:w-11 xl:h-11 mb-3" style="color: #3d6b55;" />
+            <h3 class="login-feature-title font-semibold text-base xl:text-lg mb-1" style="color: #2d3748;">绿色环保</h3>
+            <p class="login-feature-desc text-sm xl:text-base" style="color: #4a5568;">可持续发展理念</p>
           </div>
         </div>
         
         <!-- 底部引用区域 -->
         <div class="login-quote text-center relative z-10" style="max-width: 420px;">
-          <p class="login-quote-text text-lg lg:text-xl italic font-medium mb-2" style="color: #2d3748;">"药补不如食补,食补不如神补"</p>
-          <p class="login-quote-source text-sm lg:text-base" style="color: #4a5568;">——《黄帝内经》</p>
+          <p class="login-quote-text text-base xl:text-xl italic font-medium mb-2" style="color: #2d3748;">"药补不如食补,食补不如神补"</p>
+          <p class="login-quote-source text-sm xl:text-base" style="color: #4a5568;">——《黄帝内经》</p>
         </div>
       </div>
       
-      <!-- 右侧表单区域 -->
-      <div class="login-form-area w-1/2 bg-white flex items-center justify-center px-20 py-16">
+      <!-- 右侧表单区域：小屏占满整屏 -->
+      <div class="login-form-area w-full lg:w-1/2 bg-white flex items-center justify-center px-5 sm:px-10 lg:px-10 xl:px-20 py-8 sm:py-12 lg:py-10 xl:py-16">
         <div class="login-form-wrapper w-full" style="max-width: 420px;">
+          <!-- 小屏品牌头：插画隐藏后补一个品牌标识，避免登录页没有产品信息 -->
+          <div class="lg:hidden flex flex-col items-center text-center mb-6">
+            <img src="/logo.png" alt="NutritionX Logo" class="w-14 h-14 rounded-full shadow-sm mb-3" />
+            <h1 class="text-2xl font-bold text-[#5a9367] tracking-wide">NutritionX</h1>
+            <p class="text-sm text-[#6b8e6f] mt-1">智能药食推荐与问答系统</p>
+          </div>
           <!-- 标签切换 -->
           <el-tabs v-model="activeTab" class="login-tabs">
             <el-tab-pane label="登录" name="login">
@@ -167,6 +173,7 @@
 
 <script>
 import { User, Lock, Message } from '@element-plus/icons-vue'
+import { Sprout, FlaskConical, Heart, Leaf } from 'lucide-vue-next'
 import { useUserStore } from '../stores/user'
 import { useTokenStore } from '../stores/token'
 import { ElMessage } from 'element-plus'
@@ -174,6 +181,12 @@ import { userRegisterService, userLoginService } from '../api/user'
 
 export default {
   name: 'Login',
+  components: {
+    Sprout,
+    FlaskConical,
+    Heart,
+    Leaf
+  },
   emits: ['login'],
   data() {
     return {
@@ -278,39 +291,33 @@ export default {
 </script>
 
 <style scoped>
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
-
 /* 药食同源主题配置 */
 .login-page {
   --primary-color: #4F8B6F;
   --secondary-color: #F3F4F6;
   --button-radius: 4px;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   padding: 0;
-  position: fixed;
-  top: 0;
-  left: 0;
+  overflow-x: hidden;
 }
 
 .login-container {
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   padding: 0;
 }
 
 .login-illustration {
-  width: 50%;
-  height: 100%;
+  min-width: 0;
 }
 
 .login-form-area {
-  width: 50%;
-  height: 100%;
+  min-width: 0;
 }
 
 /* Element Plus 主题色覆盖 */
@@ -382,23 +389,47 @@ export default {
   margin: 40px 0;
 }
 
+/* 小屏：表单占满宽度，收紧 Element Plus 默认间距，避免挤压 */
+@media (max-width: 1023px) {
+  .login-page :deep(.el-tabs__item) {
+    font-size: 16px;
+    padding: 0 16px;
+  }
+
+  .login-page :deep(.el-tabs__header) {
+    margin-bottom: 18px;
+  }
+
+  .login-page :deep(.el-divider) {
+    margin: 24px 0;
+  }
+
+  .login-page :deep(.el-form-item) {
+    margin-bottom: 14px;
+  }
+
+  .login-page :deep(.el-button--large) {
+    height: 46px;
+  }
+}
+
 /* 左侧标题样式优化 */
 .login-page .login-main-title {
-  font-family: 'Noto Serif SC', serif;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .login-page .login-subtitle {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   letter-spacing: 0.05em;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .login-page .login-feature-title {
-  font-family: 'Noto Serif SC', serif;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
   font-weight: 600;
   letter-spacing: 0.05em;
 }
@@ -409,14 +440,14 @@ export default {
 }
 
 .login-page .login-quote-text {
-  font-family: 'Noto Serif SC', serif;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.6;
 }
 
 .login-page .login-quote-source {
-  font-family: 'Noto Serif SC', serif;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
   letter-spacing: 0.05em;
 }
 
@@ -467,22 +498,6 @@ export default {
 /* 响应式圆角配置 */
 .login-page .rounded-button {
   border-radius: var(--button-radius);
-}
-
-/* 登录页面淡出动画 */
-.fade-out {
-  animation: fadeOutUp 0.6s ease-out forwards;
-}
-
-@keyframes fadeOutUp {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
 }
 
 /* 登录页面淡出动画 */

@@ -3,11 +3,12 @@
     <canvas 
       ref="canvasRef"
       :class="{ 'annotation-cursor': isAnnotationMode }"
-      @mousedown="startDrawing"
-      @mousemove="draw"
-      @mouseup="stopDrawing"
-      @mouseleave="stopDrawing"
-      @click="addAnnotation"
+      @pointerdown="startDrawing"
+      @pointermove="draw"
+      @pointerup="stopDrawing"
+      @pointercancel="stopDrawing"
+      @pointerleave="stopDrawing"
+      @click="handleClick"
     ></canvas>
     
     <!-- 标注信息弹出框 -->
@@ -70,6 +71,7 @@ export default {
     const image = new Image()
     const ctx = ref(null)
     const isDrawing = ref(false)
+    const dragMoved = ref(false)
     const isAnnotationMode = ref(false)
     const annotationPoints = ref([])
     const currentAnnotations = ref([])
@@ -157,7 +159,7 @@ export default {
     }
     
     // 添加标注点
-    const addAnnotation = (event) => {
+    const addAnnotationPoint = (event) => {
       if (!isAnnotationMode.value) return
       
       const canvas = canvasRef.value
@@ -235,9 +237,29 @@ export default {
       
       if (clickedAnnotation) {
         selectedAnnotation.value = clickedAnnotation
-        popupPosition.value = { x: event.clientX, y: event.clientY }
+        // 弹窗宽约 300px、高约 160px，按视口收边，避免手机上点右侧/底部时弹窗被裁掉
+        const popupWidth = Math.min(300, window.innerWidth - 24)
+        const popupHeight = 160
+        popupPosition.value = {
+          x: Math.max(8, Math.min(event.clientX, window.innerWidth - popupWidth - 8)),
+          y: Math.max(8, Math.min(event.clientY, window.innerHeight - popupHeight - 8))
+        }
         showAnnotationInfo.value = true
       }
+    }
+
+    // 点击统一入口：标注模式下加点，普通模式下查看标注详情
+    // 拖动绘制结束时浏览器也可能补发 click，用位移判断避免误加点
+    const handleClick = (event) => {
+      if (isAnnotationMode.value) {
+        if (dragMoved.value) {
+          dragMoved.value = false
+          return
+        }
+        addAnnotationPoint(event)
+        return
+      }
+      handleCanvasClick(event)
     }
     
     // 关闭弹出框
@@ -251,7 +273,12 @@ export default {
       if (!isAnnotationMode.value) return
       
       isDrawing.value = true
+      dragMoved.value = false
       const canvas = canvasRef.value
+      // 捕获指针：手指/鼠标移出画布后仍能继续收到 move 和 up 事件
+      if (canvas.setPointerCapture && event.pointerId !== undefined) {
+        try { canvas.setPointerCapture(event.pointerId) } catch (e) {}
+      }
       const rect = canvas.getBoundingClientRect()
       
       annotationPoints.value = [{
@@ -272,6 +299,12 @@ export default {
         y: (event.clientY - rect.top) * (canvas.height / rect.height)
       }
       
+      if (annotationPoints.value.length > 0) {
+        const first = annotationPoints.value[0]
+        if (Math.hypot(currentPoint.x - first.x, currentPoint.y - first.y) > 6) {
+          dragMoved.value = true
+        }
+      }
       annotationPoints.value.push(currentPoint)
       
       // 实时绘制线条
@@ -291,7 +324,15 @@ export default {
     }
     
     // 停止绘制
-    const stopDrawing = () => {
+    const stopDrawing = (event) => {
+      const canvas = canvasRef.value
+      if (canvas && canvas.releasePointerCapture && event && event.pointerId !== undefined) {
+        try {
+          if (canvas.hasPointerCapture && canvas.hasPointerCapture(event.pointerId)) {
+            canvas.releasePointerCapture(event.pointerId)
+          }
+        } catch (e) {}
+      }
       isDrawing.value = false
       annotationPoints.value = []
     }
@@ -350,7 +391,7 @@ export default {
       startDrawing,
       draw,
       stopDrawing,
-      addAnnotation: handleCanvasClick,
+      handleClick,
       toggleAnnotationMode,
       clearAnnotations,
       saveAnnotation,
@@ -375,6 +416,8 @@ canvas {
 
 .annotation-cursor {
   cursor: crosshair;
+  /* 标注模式下禁止浏览器接管触摸手势，否则手指拖动会变成滚动页面 */
+  touch-action: none;
 }
 
 .annotation-popup {
@@ -385,7 +428,7 @@ canvas {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   padding: 0;
   z-index: 1000;
-  max-width: 300px;
+  max-width: min(300px, calc(100vw - 24px));
 }
 
 .popup-header {

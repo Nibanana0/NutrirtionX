@@ -7,9 +7,9 @@
       @logout="handleLogout"
     />
     
-    <div class="container mx-auto px-6 py-8">
+    <div class="container mx-auto px-4 md:px-6 py-6 md:py-8">
       <!-- 环境信息卡片 -->
-      <div class="flex flex-row gap-6 mb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
         <!-- 节气信息 -->
         <el-card shadow="hover" class="border-[#5a9367]/30 flex-1 min-w-0">
           <template #header>
@@ -151,13 +151,13 @@
       <!-- 推荐食材区域 -->
       <el-card class="mb-8 border-[#5a9367]/30" shadow="hover">
         <template #header>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <TrendingUp class="h-6 w-6 text-[#5a9367]" />
-              <h2 class="text-2xl font-semibold text-[#2d4a35]">今日推荐食材</h2>
-              <span class="text-sm text-[#6b8e6f]">基于当前季节与用户健康状况为您推荐</span>
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div class="flex items-center gap-2 md:gap-3 flex-wrap">
+              <TrendingUp class="h-5 w-5 md:h-6 md:w-6 text-[#5a9367] shrink-0" />
+              <h2 class="text-xl md:text-2xl font-semibold text-[#2d4a35]">今日推荐食材</h2>
+              <span class="text-xs md:text-sm text-[#6b8e6f]">基于当前季节与用户健康状况为您推荐</span>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2 md:gap-3">
               <el-button 
                 size="large"
                 @click="openGlobalFavoriteDrawer"
@@ -218,7 +218,7 @@
             :body-style="{ padding: '0' }"
           >
           <div class="food-cover">
-            <img :src="food.image || defaultImg" :alt="food.name" @error="onImgError" />
+            <img :src="resolveFoodImage(food.image)" :alt="food.name" @error="handleFoodImageError" />
             <div class="cover-tag">
               <el-tag type="success" size="small">推荐</el-tag>
             </div>
@@ -291,7 +291,7 @@
             :body-style="{ padding: '0' }"
           >
           <div class="food-cover avoid">
-            <img :src="food.image || defaultImg" :alt="food.name" @error="onImgError" />
+            <img :src="resolveFoodImage(food.image)" :alt="food.name" @error="handleFoodImageError" />
             <div class="cover-tag">
               <el-tag type="danger" size="small">避免</el-tag>
             </div>
@@ -345,7 +345,7 @@
     <el-drawer
       v-model="healthDrawerVisible"
       title="完善健康信息"
-      :size="600"
+      :size="'min(600px, 92%)'"
       direction="rtl"
     >
       <div class="health-form p-6">
@@ -447,6 +447,7 @@
 import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '../stores/user'
+import { resolveFoodImage, handleFoodImageError } from '@/utils/image'
 import {
   Calendar,
   Cloud,
@@ -568,13 +569,6 @@ export default {
         '注意体感与气候变化'
       ]
     }))
-
-    const defaultImg = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'
-    const onImgError = (e) => {
-      if (e && e.target) {
-        e.target.src = defaultImg
-      }
-    }
 
     // 标签类型辅助
     const getNatureType = (nature) => {
@@ -916,8 +910,8 @@ export default {
       daysToNext,
       getNatureType,
       getWuxingType,
-      defaultImg,
-      onImgError,
+      resolveFoodImage,
+      handleFoodImageError,
       toggleFavorite,
       openGlobalFavoriteDrawer,
       formatDateTime,

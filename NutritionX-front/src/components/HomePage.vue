@@ -9,32 +9,32 @@
     />
 
     <!-- 欢迎区域 -->
-    <section class="container max-w-screen-xl mx-auto px-5 md:px-8 py-16">
-      <div class="text-center mb-16">
-        <h2 class="text-4xl md:text-5xl text-[#5a9367] mb-4 font-bold tracking-tight font-serif">欢迎来到药食推荐与问答平台</h2>
-        <p class="text-lg md:text-xl text-[#6b8e6f] max-w-2xl mx-auto leading-relaxed font-sans font-medium">
+    <section class="container max-w-screen-xl mx-auto px-4 sm:px-5 md:px-8 py-10 md:py-16">
+      <div class="text-center mb-10 md:mb-16">
+        <h2 class="text-3xl md:text-5xl text-[#5a9367] mb-4 font-bold tracking-tight font-serif leading-tight">欢迎来到药食推荐与问答平台</h2>
+        <p class="text-base md:text-xl text-[#6b8e6f] max-w-2xl mx-auto leading-relaxed font-sans font-medium px-2">
           传承千年中医养生智慧，运用现代科技为您提供个性化的药食建议
         </p>
-        <div class="mt-8 flex items-center justify-center gap-4 text-[#6b8e6f] text-base font-sans">
-          <BookOpen class="w-6 h-6" />
+        <div class="mt-6 md:mt-8 flex items-center justify-center gap-3 md:gap-4 text-[#6b8e6f] text-sm md:text-base font-sans">
+          <BookOpen class="w-5 h-5 md:w-6 md:h-6 shrink-0" />
           <span class="font-light">让食物成为您的良药，让良药融入您的饮食</span>
         </div>
       </div>
 
       <!-- 功能模块卡片 -->
-      <div class="flex flex-wrap justify-center gap-6 max-w-screen-xl mx-auto pb-4 px-2 md:px-0">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-6 max-w-screen-xl mx-auto pb-4">
         <div 
           v-for="module in modules" 
           :key="module.id"
-          class="p-8 hover:shadow-xl transition-all duration-300 border-[#5a9367]/20 bg-white cursor-pointer flex flex-col rounded-lg w-80 flex-shrink-0"
+          class="p-6 xl:p-7 hover:shadow-xl transition-all duration-300 border border-[#5a9367]/20 bg-white cursor-pointer flex flex-col rounded-xl w-full shadow-sm"
           @click="navigateTo(module.id)"
         >
           <!-- 图标和标题水平排列 -->
-          <div class="flex items-center gap-4 mb-6">
-            <div :class="`${module.color} w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0`">
-              <component :is="module.icon" class="w-8 h-8 text-[#f5f3ed]" />
+          <div class="flex items-center gap-3 xl:gap-4 mb-6">
+            <div :class="`${module.color} w-14 h-14 xl:w-16 xl:h-16 rounded-lg flex items-center justify-center flex-shrink-0`">
+              <component :is="module.icon" class="w-7 h-7 xl:w-8 xl:h-8 text-[#f5f3ed]" />
             </div>
-            <h3 class="text-2xl text-[#5a9367] font-semibold tracking-wide">{{ module.title }}</h3>
+            <h3 class="text-xl xl:text-2xl text-[#5a9367] font-semibold tracking-wide whitespace-nowrap">{{ module.title }}</h3>
           </div>
           <div class="mb-6 flex-grow">
             <div class="text-[#6b8e6f] text-lg leading-relaxed font-normal italic border-l-4 border-[#5a9367]/30 pl-4 py-3 bg-[#f8f9f7] rounded-r-lg">
@@ -56,10 +56,10 @@
       </div>
 
       <!-- 底部信息 -->
-      <div class="mt-20 text-center text-[#6b8e6f]">
-        <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg border border-[#5a9367]/20">
-          <h3 class="text-2xl text-[#5a9367] mb-4">药食同源理念</h3>
-          <p class="leading-relaxed">
+      <div class="mt-12 md:mt-20 text-center text-[#6b8e6f]">
+        <div class="max-w-3xl mx-auto bg-white p-6 md:p-8 rounded-xl border border-[#5a9367]/20">
+          <h3 class="text-xl md:text-2xl text-[#5a9367] mb-4">药食同源理念</h3>
+          <p class="leading-relaxed text-sm md:text-base">
             药食同源是中医养生的重要理念，强调许多食物既是美味佳肴，也具有药用价值。
             通过科学合理的饮食调理，可以达到预防疾病、增强体质的目的。
             本平台结合传统中医理论与现代营养学知识，为您提供专业的药食建议。

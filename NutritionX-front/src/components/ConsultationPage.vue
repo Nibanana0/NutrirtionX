@@ -8,7 +8,7 @@
     />
     
     <div 
-      class="container mx-auto px-6 py-8"
+      class="container mx-auto px-4 py-6 md:px-6 md:py-8"
       :style="{ '--service-button-hover': serviceConfig.buttonHoverColor }"
     >
       <!-- 合并后的卡片：快捷提问 + 聊天区域 -->
@@ -107,9 +107,9 @@
         </div>
 
         <!-- 聊天区域 -->
-        <div class="flex flex-col h-[500px] bg-white rounded-lg shadow-sm border border-[#e5e7eb]">
+        <div class="flex flex-col h-[60vh] min-h-[360px] max-h-[560px] bg-white rounded-lg shadow-sm border border-[#e5e7eb]">
           <!-- 消息列表 -->
-          <div ref="messagesContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+          <div ref="messagesContainer" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
             <div 
               v-for="message in messages" 
               :key="message.id"
@@ -134,7 +134,7 @@
               <div 
                 :class="[
                   message.role === 'user' 
-                    ? 'max-w-[70%] rounded-lg p-4 transition-all duration-300 transform hover:scale-[1.02] shadow-md'
+                    ? 'max-w-[85%] md:max-w-[70%] rounded-lg p-4 transition-all duration-300 transform hover:scale-[1.02] shadow-md'
                     : 'w-full rounded-lg p-4 transition-all duration-300 transform hover:scale-[1.02] border shadow-sm'
                 ]"
                 :style="message.role === 'user' 
@@ -171,7 +171,7 @@
         </div>
 
         <!-- 历史记录弹窗 -->
-        <el-dialog v-model="historyVisible" title="历史记录" width="800px">
+        <el-dialog v-model="historyVisible" title="历史记录" width="min(800px, 92vw)">
           <div v-if="historyItems.length === 0" class="text-sm text-gray-500">暂无历史记录</div>
           <div v-else class="space-y-4 max-h-[420px] overflow-y-auto pr-1">
             <div v-for="item in historyItems" :key="item.backendId || item.memoryId" class="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition">

@@ -1,6 +1,6 @@
 <template>
   <!-- 全局收藏抽屉 -->
-  <el-drawer v-model="visible" title="我的收藏" size="40%" :append-to-body="true">
+  <el-drawer v-model="visible" title="我的收藏" size="min(520px, 92%)" :append-to-body="true">
     <div v-if="favoriteList.length === 0" class="h-full flex flex-col items-center justify-center text-[#6b7280] gap-3">
       <Heart class="h-10 w-10 text-[#9ca3af]" />
       <p>还没有收藏的食材，去推荐列表里添加吧。</p>
@@ -13,7 +13,7 @@
         class="favorite-card"
       >
         <div class="flex items-start gap-3">
-          <img :src="fav.image || defaultImg" class="favorite-thumb" @error="onImgError" :alt="fav.name" />
+          <img :src="resolveFoodImage(fav.image)" class="favorite-thumb" @error="handleFoodImageError" :alt="fav.name" />
           <div class="flex-1 space-y-2">
             <div class="flex items-center justify-between">
               <div>
@@ -47,6 +47,7 @@ import { ref, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Heart } from 'lucide-vue-next'
 import { listFavoriteService, removeFavoriteService } from '@/api/favorite'
+import { resolveFoodImage, handleFoodImageError } from '@/utils/image'
 
 export default {
   name: 'GlobalFavoriteDrawer',
@@ -56,7 +57,6 @@ export default {
   setup() {
     const visible = ref(false)
     const favoriteList = ref([])
-    const defaultImg = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'
 
     // 监听全局事件
     const handleGlobalFavoriteDrawer = (event) => {
@@ -116,12 +116,6 @@ export default {
       return date.toLocaleString()
     }
 
-    const onImgError = (e) => {
-      if (e && e.target) {
-        e.target.src = defaultImg
-      }
-    }
-
     onMounted(() => {
       // 监听全局事件
       window.addEventListener('globalFavoriteDrawer', handleGlobalFavoriteDrawer)
@@ -130,13 +124,13 @@ export default {
     return {
       visible,
       favoriteList,
-      defaultImg,
+      resolveFoodImage,
       open,
       close,
       toggle,
       handleRemoveFavorite,
       formatDateTime,
-      onImgError
+      handleFoodImageError
     }
   }
 }

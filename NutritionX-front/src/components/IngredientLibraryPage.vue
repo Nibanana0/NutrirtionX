@@ -7,10 +7,10 @@
       @logout="handleLogout"
     />
     
-    <div class="container mx-auto px-6 py-8">
+    <div class="container mx-auto px-4 md:px-6 py-6 md:py-8">
   <div class="space-y-6">
     <!-- 搜索和筛选区域 -->
-    <div class="bg-white p-6 rounded-lg border border-gray-200">
+    <div class="bg-white p-4 md:p-6 rounded-lg border border-gray-200">
       <div class="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
         <div class="flex-1 w-full md:w-auto">
           <el-input
@@ -58,10 +58,10 @@
         <!-- 食材图片 -->
         <div class="relative bg-gray-100 overflow-hidden food-cover">
           <img
-            :src="food.image || defaultImg"
+            :src="resolveFoodImage(food.image)"
             :alt="food.name"
             class="w-full h-full object-cover transition-transform hover:scale-105 food-cover-img"
-            @error="onImgError"
+            @error="handleFoodImageError"
             loading="lazy"
           />
           <!-- 分类标签 - 左上角 -->
@@ -209,6 +209,7 @@ import { Star, Loading } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { listFoodsService } from '@/api/foods.js'
 import { addFavoriteService, removeFavoriteService, listFavoriteService } from '@/api/favorite'
+import { resolveFoodImage, handleFoodImageError } from '@/utils/image'
 
 import { useUserStore } from '../stores/user'
 import { useRouter } from 'vue-router'
@@ -241,7 +242,6 @@ const total = ref(0)
 
 const loading = ref(false)
 const foods = ref([])
-const defaultImg = 'https://via.placeholder.com/600x360?text=%E9%A3%9F%E6%9D%90'
 
 // 防抖定时器
 let searchDebounceTimer = null
@@ -631,12 +631,6 @@ const handleSeasonChange = (val) => {
 
 const handleWuxingChange = (val) => {
   activeWuxing.value = val
-}
-
-const onImgError = (e) => {
-  if (e && e.target) {
-    e.target.src = defaultImg
-  }
 }
 
 // 使用回到顶部按钮，已移除分页控件

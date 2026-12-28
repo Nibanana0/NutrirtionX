@@ -7,7 +7,7 @@
       @logout="handleLogout"
     />
     
-    <div class="container mx-auto px-6 py-8">
+    <div class="container mx-auto px-4 md:px-6 py-6 md:py-8">
       <div class="text-center mb-8">
         <h2 class="text-3xl md:text-4xl text-[#5a9367] mb-4 font-bold tracking-tight font-serif">中医智能舌诊</h2>
         <p class="text-lg md:text-xl text-[#6b8e6f] max-w-2xl mx-auto leading-relaxed font-sans font-medium">
@@ -287,7 +287,7 @@
       <el-dialog
         v-model="shareDialogVisible"
         title="分享舌诊结果"
-        width="500px"
+        width="min(500px, 92vw)"
         :close-on-click-modal="false"
       >
         <div class="space-y-4">
